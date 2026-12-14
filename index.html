@@ -428,7 +428,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   flex: 1; height: 6px; border-radius: 99px;
   background: #DFDFE7; transition: background .4s var(--ease);
 }
-/* NEW: Нейтральный цвет для пройденных вопросов */
 .progress__seg--passed { background: var(--ink-muted); opacity: 0.4; }
 .progress__seg--current {
   background: linear-gradient(90deg, var(--red-400), var(--red-600));
@@ -461,7 +460,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .result__note { margin-top: 10px; font-size: 13px; font-weight: 500; line-height: 1.65; opacity: .88; }
 .result__name { margin-top: 14px; color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
 
-/* NEW: Сообщение про МТС Линк */
 .result__mts-note {
   margin-top: 28px; padding: 16px;
   background: rgba(255, 255, 255, 0.12);
@@ -642,7 +640,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 <header class="hero">
   <div class="hero__ring hero__ring--lg"></div>
   <div class="hero__ring hero__ring--sm"></div>
-  <div class="hero__badge"><span class="caps">Своя игра EOS · 2026</span></div>
+  <div class="hero__badge"><span class="caps">Своя игра EOS · <span id="ny-year-trigger" style="cursor: pointer; display: inline-block; transition: transform 0.3s var(--ease);">2026</span></span></div>
   <h1 class="hero__title">ВИКТОРИНА <span class="hero__title-accent">EOS</span></h1>
   <p class="hero__tagline">Отвечай на вопросы месяца и зарабатывай очки в общий рейтинг</p>
   <div class="hero__wave"></div>
@@ -672,7 +670,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <div class="already-completed" id="already-completed">
         <div class="already-completed__title">Вы уже прошли эту викторину!</div>
         <div class="already-completed__text">Повторное прохождение в текущем месяце не засчитывается.</div>
-        <!-- NEW: Кнопки для просмотра рейтингов -->
         <div class="actions" style="margin-top: 20px;">
           <button class="btn" id="btn-completed-to-month">Рейтинг этого месяца</button>
           <button class="btn btn--ghost" id="btn-completed-to-overall">Общий рейтинг</button>
@@ -766,7 +763,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <div class="stat"><div class="stat__value" id="stat-streak">0</div><div class="stat__label">лучшая серия</div></div>
         </div>
 
-        <!-- NEW: Сообщение про МТС Линк -->
         <div class="result__mts-note">
           Ваши ответы приняты. Правильные ответы разберём после завершения викторины в канале МТС Линк.
         </div>
@@ -827,7 +823,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   </section>
 </main>
 
-<!-- ================= НОВОГОДНИЙ МОДУЛЬ: вставлен и адаптирован под ваши классы ================= -->
+<!-- ================= НОВОГОДНИЙ МОДУЛЬ ================= -->
 <style id="ny-styles">
 :root{--ny-red:#e63950;--ny-gold:#ffd54a;--ny-ink:#1b2a4a;--ny-cap-top:.2em}
 
@@ -863,7 +859,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @keyframes ny-bulb{50%{opacity:.3;box-shadow:none}}
 
 /* ---------- Ёлка ---------- */
-.ny-tree{position:fixed;right:18px;bottom:18px;z-index:10000;width:96px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));-webkit-tap-highlight-color:transparent}
+.ny-tree{position:fixed;right:18px;bottom:18px;z-index:10000;width:140px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));-webkit-tap-highlight-color:transparent}
 .ny-tree svg{display:block;width:100%;height:auto;overflow:visible}
 .ny-tree:focus-visible{outline:3px solid var(--ny-gold);outline-offset:4px;border-radius:12px}
 .ny-tree.is-bump{animation:ny-bump .45s ease}
@@ -882,7 +878,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 @keyframes ny-star{to{opacity:.7}}
 .ny-tree__say{position:absolute;right:100%;bottom:70%;margin-right:6px;white-space:nowrap;background:#fff;color:var(--ny-ink);font:600 13px/1.2 system-ui,sans-serif;padding:7px 10px;border-radius:12px 12px 2px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
 .ny-tree__say.is-on{opacity:1;transform:none}
-@media (max-width:600px){.ny-tree{width:72px;right:10px;bottom:10px}}
+@media (max-width:600px){.ny-tree{width:104px;right:10px;bottom:10px}}
 
 /* ---------- Сани Деда Мороза ---------- */
 .ny-sleigh{position:fixed;left:0;top:16vh;z-index:10020;pointer-events:none;white-space:nowrap;animation:ny-fly 6.5s linear forwards}
@@ -908,7 +904,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* ---------- Ответы-игрушки и кнопка-трость ---------- */
 .ny-toy{position:relative;overflow:visible!important}
 .ny-toy::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:8px;margin-left:-8px;border-radius:4px 4px 2px 2px;background:linear-gradient(#ffe9a0,#c89b2c);box-shadow:0 1px 2px rgba(0,0,0,.25);pointer-events:none}
-.ny-toy:is(.is-selected,.selected,.active,.is-active,[aria-checked="true"],[aria-pressed="true"],:has(input:checked))::after{content:"🎀";position:absolute;top:-14px;right:-8px;font-size:22px;line-height:1;pointer-events:none;animation:ny-pop .35s ease}
 .ny-cane{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.3) 0 12px,transparent 12px 24px)!important;background-color:#d62f45!important;background-size:auto!important;background-repeat:repeat!important;color:#fff!important;border-color:#b3203a!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .ny-cane:hover:not(:disabled){animation:ny-cane .6s linear infinite}
 .ny-cane:disabled{filter:grayscale(.5);opacity:.7}
@@ -929,7 +924,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .ny-medal{margin-left:.35em}
 
 /* ---------- Подарок в архиве ---------- */
-.ny-gift{position:absolute;right:12px;bottom:12px;z-index:2;font-size:22px;line-height:1;opacity:.35;background:none;border:0;padding:4px;cursor:pointer;transition:transform .2s,opacity .2s}
+.ny-gift{position:absolute;right:16px;top:14px;bottom:auto;z-index:2;font-size:22px;line-height:1;opacity:.35;background:none;border:0;padding:4px;cursor:pointer;transition:transform .2s,opacity .2s}
 .ny-gift:hover,.ny-gift:focus-visible{opacity:1;transform:rotate(-10deg) scale(1.25)}
 .ny-wish{position:fixed;inset:0;z-index:10030;display:grid;place-items:center;background:rgba(10,20,40,.45);animation:ny-pop .25s ease}
 .ny-wish__card{max-width:min(360px,88vw);background:#fff;color:var(--ny-ink);border-radius:18px;padding:24px 22px;text-align:center;font:500 16px/1.45 system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.3)}
@@ -950,13 +945,61 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 @keyframes ny-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.ny-bulb,.ny-lamps circle,.ny-timer::after,.ny-tree[data-stage="3"] .ny-star{animation:none!important}}
+
+/* ---------- Овечка-пасхалка 2027 (реалистичная) ---------- */
+.ny-sheep {
+  position: fixed; left: 18px; bottom: 70px; z-index: 10000;
+  width: 120px; padding: 0; border: 0; background: none;
+  cursor: pointer; transform: translateX(-200%);
+  filter: drop-shadow(0 8px 12px rgba(20,40,80,.28));
+  -webkit-tap-highlight-color: transparent;
+}
+.ny-sheep svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ny-sheep:focus-visible { outline: 3px solid var(--ny-gold); outline-offset: 4px; border-radius: 12px; }
+
+.ny-sheep-body { transform-box: fill-box; transform-origin: center; animation: ny-sheep-breathe 3.2s ease-in-out infinite; }
+@keyframes ny-sheep-breathe { 50% { transform: scaleY(1.03) scaleX(1.01); } }
+.ny-sheep-eyes { transform-box: fill-box; transform-origin: center; animation: ny-sheep-blink 4.5s ease-in-out infinite; }
+@keyframes ny-sheep-blink { 0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.1)} }
+
+.ny-sheep__say {
+  position: fixed; left: 18px; bottom: 140px; z-index: 10001;
+  width: min(520px, calc(100vw - 36px));
+  background: #fff; color: var(--ny-ink);
+  font: 600 15px/1.5 system-ui, sans-serif; padding: 14px 18px;
+  border-radius: 16px; box-shadow: 0 8px 24px rgba(20,40,80,.22);
+  opacity: 0; transform: translateY(8px); transition: .3s var(--ease);
+  pointer-events: none; text-align: left;
+}
+.ny-sheep__say::after {
+  content: ""; position: absolute; bottom: -10px; left: 34px;
+  border: 10px solid transparent; border-top-color: #fff; border-bottom: 0;
+}
+.ny-sheep__say.is-on { opacity: 1; transform: translateY(0); }
+
+.ny-sheep-bump { animation: ny-sheep-bump .45s ease; }
+@keyframes ny-sheep-bump {
+  0%{transform:translateY(0) scale(1)} 35%{transform:translateY(-16px) scale(1.06) rotate(-6deg)}
+  65%{transform:translateY(0) scale(.98) rotate(3deg)} 100%{transform:translateY(0) scale(1)}
+}
+.ny-sheep-glow svg { filter: drop-shadow(0 0 10px rgba(255,213,74,.7)); }
+
+@keyframes ny-sheep-run {
+  0%{transform:translateX(-200%) rotate(-12deg)} 40%{transform:translateX(22px) rotate(6deg)}
+  60%{transform:translateX(-12px) rotate(-4deg)} 80%{transform:translateX(6px) rotate(2deg)}
+  100%{transform:translateX(0) rotate(0)}
+}
+@media (max-width:600px){
+  .ny-sheep{width:96px;left:10px;bottom:62px}
+  .ny-sheep__say{left:10px;bottom:120px;width:calc(100vw - 20px);font-size:14px}
+  .ny-sheep__say::after{left:26px}
+}
 </style>
 
 <script id="ny-script">
 (() => {
   'use strict';
 
-  /* Селекторы адаптированы ПОД ВАШУ ВЁРСТКУ */
   const CFG = {
     title: '.hero__title',
     header: '.hero',
@@ -974,7 +1017,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     podiumStep: '.podium__bar',
     boardList: '.board__row:not(.board__row--head)',
     boardName: '.board__name',
-    archiveScreen: '[data-screen="archive"]'
+    giftScreen: '[data-screen="overall"]'
   };
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1091,6 +1134,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     o.addEventListener('click', () => {
       on = !on;
+      if (on) eggs.ball = true;
       o.classList.toggle('ny-ch--ball', on);
       if (on) { angle = 0; vel = 0; kick(.08); } else { ball.style.transform = ''; }
     });
@@ -1129,7 +1173,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }
     let rt, ft;
     addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
-    g.addEventListener('pointerover', e => { if (!e.target.classList.contains('ny-bulb')) return; clearTimeout(ft); g.classList.add('is-fast'); });
+    g.addEventListener('pointerover', e => { 
+      if (e.target.classList.contains('ny-bulb')) {
+        eggs.garland = true;
+        clearTimeout(ft); g.classList.add('is-fast'); 
+      }
+    });
     g.addEventListener('pointerout', () => { clearTimeout(ft); ft = setTimeout(() => g.classList.remove('is-fast'), 1200); });
     draw();
   }
@@ -1192,6 +1241,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     btn.addEventListener('click', () => {
       const stage = (+btn.dataset.stage + 1) % 4;
       btn.dataset.stage = String(stage);
+      if (stage === 3) eggs.tree = true;
       btn.classList.remove('is-bump'); void btn.offsetWidth; btn.classList.add('is-bump');
       talk(PHRASES[stage]);
       if (stage === 3) setTimeout(launchSleigh, 400);
@@ -1282,6 +1332,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   ];
   let lastWish = -1;
   function showWish() {
+    eggs.gift = true;
     let i; do { i = Math.random() * WISHES.length | 0; } while (i === lastWish);
     lastWish = i;
     const w = make('div', 'ny-wish', '<div class="ny-wish__card" role="dialog" aria-modal="true"><div class="ny-wish__icon">🎁</div><p></p><button type="button" class="ny-wish__btn">Спасибо!</button></div>');
@@ -1291,11 +1342,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     w.querySelector('button').focus();
     confetti(30);
   }
-  function decorateArchive() {
-    const a = $1(CFG.archiveScreen);
+  function decorateGift() {
+    const a = $1(CFG.giftScreen);
     if (!a || a.querySelector('.ny-gift')) return;
     ensureRelative(a);
-    const g = make('button', 'ny-gift'); g.type = 'button'; g.textContent = '🎁'; g.setAttribute('aria-label', 'Подарок');
+    const g = make('button', 'ny-gift'); 
+    g.type = 'button'; 
+    g.textContent = '🎁'; 
+    g.setAttribute('aria-label', 'Подарок');
     g.addEventListener('click', showWish);
     a.appendChild(g);
   }
@@ -1328,7 +1382,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
     decoratePodium();
     decorateBoards();
-    decorateArchive();
+    decorateGift();
   }
 
   /* ---------- 8. Отсчёт 31 декабря и салют ---------- */
@@ -1395,11 +1449,152 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }
   }
 
+  /* ---------- 9. ПАСХАЛКА: ОВЕЧКА 2027 ---------- */
+  const SHEEP_WISHES = [
+    "Пусть в новом году правильные ответы находятся так же легко! 🧠",
+    "Желаю, чтобы премия была такой же щедрой, как очки за финал! 💰",
+    "Пусть твоя реакция будет быстрее таймера! ⏱️",
+    "Желаю такого классного отпуска, чтобы хватило времени на всё! 🏖️",
+    "Пусть жизнь подкидывает только те категории, где ты эксперт! 🏆",
+    "Желаю, чтобы задачи решались со скоростью света! ✨",
+    "Пусть команда будет такой же дружной, как лидеры рейтинга! 🤝",
+    "Желаю настроения, которое не садится даже на сложных вопросах! 🎄",
+    "Пусть удача будет твоим постоянным соавтором! 🍀",
+    "С Новым 2027 годом! 🎉"
+  ];
+
+  const SHEEP_SVG = `
+  <svg viewBox="0 0 140 120" aria-hidden="true">
+    <rect x="46" y="92" width="7" height="20" rx="3.5" fill="#8b8b99"/>
+    <rect x="62" y="94" width="7" height="20" rx="3.5" fill="#7c7c8a"/>
+    <rect x="80" y="94" width="7" height="20" rx="3.5" fill="#8b8b99"/>
+    <rect x="96" y="92" width="7" height="20" rx="3.5" fill="#7c7c8a"/>
+    <circle cx="26" cy="68" r="11" fill="#f3f4f8" stroke="#e1e4ec" stroke-width="1.5"/>
+    <g class="ny-sheep-body" fill="#fbfcff" stroke="#e1e4ec" stroke-width="1.4">
+      <circle cx="40" cy="58" r="15"/><circle cx="58" cy="50" r="16"/>
+      <circle cx="76" cy="50" r="16"/><circle cx="92" cy="58" r="15"/>
+      <circle cx="36" cy="74" r="14"/><circle cx="54" cy="80" r="15"/>
+      <circle cx="74" cy="80" r="15"/><circle cx="92" cy="74" r="14"/>
+      <circle cx="64" cy="64" r="17"/>
+    </g>
+    <g fill="#eef0f6" opacity=".7">
+      <circle cx="50" cy="70" r="5"/><circle cx="70" cy="68" r="5"/>
+      <circle cx="86" cy="72" r="4"/>
+    </g>
+    <path d="M92 60 Q104 66 110 58 L112 72 Q104 70 100 76 Z" fill="#E01B24"/>
+    <path d="M90 56 Q102 62 110 52" fill="none" stroke="#E01B24" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="100" cy="44" rx="9" ry="5" fill="#cbb09a" transform="rotate(-28 100 44)"/>
+    <ellipse cx="126" cy="46" rx="9" ry="5" fill="#cbb09a" transform="rotate(22 126 46)"/>
+    <ellipse cx="114" cy="58" rx="16" ry="18" fill="#dcc6b0"/>
+    <ellipse cx="114" cy="64" rx="11" ry="10" fill="#e8d6c4"/>
+    <g class="ny-sheep-eyes">
+      <circle cx="108" cy="54" r="2.6" fill="#2b2b33"/><circle cx="120" cy="54" r="2.6" fill="#2b2b33"/>
+      <circle cx="109" cy="53" r=".9" fill="#fff"/><circle cx="121" cy="53" r=".9" fill="#fff"/>
+    </g>
+    <path d="M114 62 c-2 -2 -5 0 -3 3 l3 3 l3 -3 c2 -3 -1 -5 -3 -3z" fill="#e08a93"/>
+    <path d="M110 70 q4 3 8 0" fill="none" stroke="#a8866a" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`;
+
+  const eggs = { gift: false, tree: false, garland: false, ball: false };
+  const checkAllEggs = () => eggs.gift && eggs.tree && eggs.garland && eggs.ball;
+
+  function initSheepEasterEgg() {
+    const yearTrigger = document.getElementById('ny-year-trigger');
+    if (!yearTrigger) return;
+
+    let sheepSpawned = false;
+    let wishIndex = 0;
+
+    yearTrigger.addEventListener('mouseenter', () => { yearTrigger.style.transform = 'scale(1.1) rotate(-3deg)'; });
+    yearTrigger.addEventListener('mouseleave', () => { yearTrigger.style.transform = 'scale(1) rotate(0deg)'; });
+
+    yearTrigger.addEventListener('click', (e) => {
+      if (sheepSpawned) return;
+      sheepSpawned = true;
+      yearTrigger.textContent = '2027';
+      yearTrigger.style.color = '#ffd54a';
+      
+      const rect = yearTrigger.getBoundingClientRect();
+      spawnMiniConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      createAndRunSheep();
+    });
+
+    function createAndRunSheep() {
+      const btn = document.createElement('button');
+      btn.className = 'ny-sheep';
+      btn.type = 'button';
+      btn.innerHTML = SHEEP_SVG + '<span class="ny-sheep__say" aria-live="polite"></span>';
+      btn.setAttribute('aria-label', 'Получить пожелание');
+      document.body.appendChild(btn);
+
+      const say = btn.querySelector('.ny-sheep__say');
+      let sayT;
+
+      const talk = (text, ms = 4000) => {
+        say.textContent = text;
+        say.classList.add('is-on');
+        clearTimeout(sayT);
+        sayT = setTimeout(() => say.classList.remove('is-on'), ms);
+      };
+
+      btn.style.animation = 'ny-sheep-run 1.2s cubic-bezier(.22,.61,.36,1) forwards';
+
+      btn.addEventListener('click', () => {
+        btn.classList.remove('ny-sheep-bump');
+        void btn.offsetWidth;
+        btn.classList.add('ny-sheep-bump');
+
+        if (checkAllEggs()) {
+            talk("С Новым 2027 годом! 🐑✨");
+          spawnMiniConfetti(btn.getBoundingClientRect().left + 60, btn.getBoundingClientRect().top, 50);
+          btn.classList.add('ny-sheep-glow');
+        } else {
+          if (wishIndex < SHEEP_WISHES.length) {
+            talk(SHEEP_WISHES[wishIndex]);
+            wishIndex++;
+          } else {
+            talk("Ты нашёл ещё не все пасхалки на этой странице, попробуй поискать внимательнее) 🔍");
+          }
+        }
+      });
+
+      setTimeout(() => {
+        if (!checkAllEggs()) {
+          talk("Привет! Нажми на меня 🐑");
+        } else {
+          talk("🎉 С Новым 2027 годом! 🐑✨");
+        }
+      }, 1500);
+    }
+  }
+
+  function spawnMiniConfetti(x, y, count = 20) {
+    if (reduced) return;
+    const colors = ['#E01B24', '#ffd54a', '#ffffff', '#6ee7ff'];
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:6px;height:6px;background:${colors[i%4]};border-radius:50%;pointer-events:none;z-index:10060;`;
+      document.body.appendChild(p);
+      
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = 50 + Math.random() * 80;
+      const dx = Math.cos(angle) * velocity;
+      const dy = Math.sin(angle) * velocity - 50;
+      
+      p.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy + 100}px) scale(0)`, opacity: 0 }
+      ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(0,.9,.57,1)', fill: 'forwards' })
+      .onfinish = () => p.remove();
+    }
+  }
+
   /* ---------- Запуск ---------- */
   function start() {
     initSnow();
     initGarland();
     initTree();
+    initSheepEasterEgg();
     decorate();
     let queued = false;
     new MutationObserver(() => {
@@ -1425,7 +1620,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   const TIMER_C = 2 * Math.PI * TIMER_RADIUS;
   const ACC_RADIUS = 52;
   const ACC_C = 2 * Math.PI * ACC_RADIUS;
-  const CACHE_DURATION = 1000 * 60 * 60 * 24; // 24 часа
+  const CACHE_DURATION = 1000 * 60 * 60 * 24;
 
   const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwSs3bZO5rC1ioJJ4Gc5Eo2P0wRY-UsgM8sDCM3seFmAOUe5S7BeCqesjqhYlYsZaGzlg/exec';
 
@@ -1834,7 +2029,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     $$('.progress__seg', dom.quiz.progress).forEach((seg, idx) => {
       seg.className = 'progress__seg';
       if (idx < state.history.length) {
-        seg.classList.add('progress__seg--passed'); // NEW: Нейтральный цвет
+        seg.classList.add('progress__seg--passed');
       } else if (idx === state.index) {
         seg.classList.add('progress__seg--current');
       }
@@ -2135,7 +2330,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     dom.overall.back.addEventListener('click', () => { setActiveNav('quiz'); toggleQuizElements(true); showScreen('start'); checkResumeAndCompletion(); });
     dom.archive.back.addEventListener('click', () => { setActiveNav('quiz'); toggleQuizElements(true); showScreen('start'); checkResumeAndCompletion(); });
     
-    // NEW: Кнопки из блока "Уже прошел"
     $('#btn-completed-to-month').addEventListener('click', renderMonthLeaderboard);
     $('#btn-completed-to-overall').addEventListener('click', renderOverallLeaderboard);
     
